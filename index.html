@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hyundai Mérida Seminuevos</title>
+  <meta name="description" content="Seminuevos multimarca en Hyundai Mérida. Unidades certificadas, financiamiento atractivo y asesores especializados." />
+  <style>
+    :root {
+      --hyundai-blue: #002c5f;
+      --hyundai-blue-2: #0f5eb8;
+      --navy: #00162f;
+      --white: #ffffff;
+      --bg: #f6f8fb;
+      --line: #e6ebf2;
+      --text: #1e293b;
+      --muted: #64748b;
+      --success: #25d366;
+      --shadow: 0 16px 40px rgba(0, 25, 55, 0.12);
+      --radius: 22px;
+      --max: 1220px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.5;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    .container { width: min(92%, var(--max)); margin: 0 auto; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0,0,0,.06);
+    }
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 10px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand img {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .brand h2 {
+      font-size: 1.02rem;
+      color: var(--navy);
+      line-height: 1.1;
+      margin-bottom: 3px;
+    }
+    .brand span {
+      color: var(--muted);
+      font-size: .92rem;
+    }
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+    }
+    .menu a {
+      color: var(--navy);
+      font-weight: 700;
+      font-size: .95rem;
+    }
+    .menu a:hover { color: var(--hyundai-blue-2); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: .25s ease;
+      border: 2px solid transparent;
+    }
+    .btn-primary {
+      background: var(--hyundai-blue);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--navy);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      color: #fff;
+      border-color: rgba(255,255,255,.7);
+      background: transparent;
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,.12);
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      position: relative;
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+      color: #fff;
+      background:
+        linear-gradient(112deg, rgba(0, 22, 47, .92), rgba(0, 44, 95, .68)),
+        url("WhatsApp Image 2026-03-12 at 21.17.29.jpeg") center/cover no-repeat;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.28), rgba(0,0,0,.05));
+    }
+    .hero .container { position: relative; z-index: 1; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 34px;
+      align-items: center;
+      padding: 72px 0 92px;
+    }
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.16);
+      font-size: .92rem;
+      font-weight: 700;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.5vw, 4.3rem);
+      line-height: 1.06;
+      margin-bottom: 16px;
+      max-width: 780px;
+    }
+    .hero p {
+      font-size: 1.08rem;
+      color: rgba(255,255,255,.94);
+      max-width: 700px;
+      margin-bottom: 24px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .hero-card {
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.17);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+    .hero-card h3 {
+      font-size: 1.24rem;
+      margin-bottom: 10px;
+    }
+    .hero-card p {
+      margin-bottom: 12px;
+      font-size: 1rem;
+    }
+    .hero-card ul {
+      padding-left: 18px;
+      color: rgba(255,255,255,.94);
+    }
+    .hero-card li { margin-bottom: 8px; }
+
+    .promo {
+      margin-top: -38px;
+      position: relative;
+      z-index: 4;
+    }
+    .promo-box {
+      background: linear-gradient(135deg, var(--hyundai-blue-2), var(--hyundai-blue));
+      color: #fff;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+      text-align: center;
+    }
+    .promo-badge {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.18);
+      font-size: .9rem;
+      font-weight: 700;
+    }
+    .promo-box h2 {
+      font-size: clamp(1.55rem, 3vw, 2.4rem);
+      margin-bottom: 10px;
+    }
+    .promo-box p {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,.95);
+    }
+
+    section { padding: 78px 0; }
+    .bg-soft { background: var(--bg); }
+    .section-head {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.7rem, 3vw, 2.5rem);
+      color: var(--hyundai-blue);
+      margin-bottom: 10px;
+    }
+    .section-head p {
+      max-width: 760px;
+      margin: 0 auto;
+      color: var(--muted);
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .car-card {
+      background: #fff;
+      border: 1px solid #edf1f5;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: .25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .car-card:hover { transform: translateY(-6px); }
+    .car-image {
+      height: 230px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #e3ebf5, #f7f9fb);
+    }
+    .car-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .car-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+    .car-body h3 {
+      font-size: 1.12rem;
+      color: var(--navy);
+      min-height: 54px;
+    }
+    .specs {
+      display: grid;
+      gap: 8px;
+    }
+    .spec {
+      font-size: .95rem;
+      color: var(--muted);
+      padding-bottom: 8px;
+      border-bottom: 1px solid #eef2f6;
+    }
+    .price {
+      margin-top: auto;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--hyundai-blue);
+    }
+    .small-note {
+      font-size: .86rem;
+      color: var(--muted);
+    }
+    .card-btn {
+      width: 100%;
+      text-align: center;
+      background: var(--hyundai-blue);
+      color: #fff;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+    }
+    .card-btn:hover { background: var(--navy); }
+
+    .trade-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+      background: #fff;
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+    .trade-wrap h3 {
+      font-size: 2rem;
+      color: var(--hyundai-blue);
+      margin-bottom: 12px;
+    }
+    .trade-wrap p {
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .trade-photo {
+      min-height: 340px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #dde5ef;
+    }
+    .trade-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .advisor-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .advisor-card {
+      background: #fff;
+      border: 1px solid #edf1f5;
+      border-radius: 22px;
+      padding: 26px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .advisor-photo {
+      width: 170px;
+      height: 170px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 5px solid #edf2f7;
+      background: linear-gradient(135deg, #dbe6f3, #eef3f8);
+    }
+    .advisor-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .advisor-card h3 {
+      color: var(--navy);
+      margin-bottom: 6px;
+      font-size: 1.35rem;
+    }
+    .advisor-role {
+      color: var(--hyundai-blue);
+      font-weight: 700;
+      margin-bottom: 14px;
+      letter-spacing: .4px;
+    }
+    .advisor-contact {
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-size: .98rem;
+    }
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+      background: var(--success);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .wa-btn:hover { filter: brightness(.96); }
+
+    footer {
+      background: var(--navy);
+      color: #fff;
+      padding: 32px 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .footer-brand img {
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #fff;
+    }
+    footer h4 {
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+    footer p, footer a {
+      color: rgba(255,255,255,.88);
+      font-size: .95rem;
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 1100px) {
+      .hero-grid,
+      .catalog-grid,
+      .trade-wrap {
+        grid-template-columns: 1fr 1fr;
+      }
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .menu { display: none; }
+      .promo { margin-top: 0; }
+      .catalog-grid,
+      .trade-wrap,
+      .advisor-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero { min-height: auto; }
+      .hero-grid { padding: 56px 0; }
+      .car-image { height: 220px; }
+      .brand h2 { font-size: .95rem; }
+      .advisor-photo {
+        width: 140px;
+        height: 140px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!--
+    Archivos usados en esta versión:
+    - Logo: WhatsApp Image 2026-03-12 at 21.17.29 (1).jpeg
+    - Foto sucursal: WhatsApp Image 2026-03-12 at 21.17.29.jpeg
+    - Palisade 2023: WhatsApp Image 2026-03-12 at 21.27.07.jpeg
+    - Creta Grand 2024: WhatsApp Image 2026-03-12 at 21.27.06 (4).jpeg
+    - Swift 2024: WhatsApp Image 2026-03-12 at 21.27.06 (3).jpeg
+    - Mazda 3 Sedán 2024: WhatsApp Image 2026-03-12 at 21.27.06 (2).jpeg
+    - Mazda CX5 2020: WhatsApp Image 2026-03-12 at 21.27.06 (1).jpeg
+    - Mazda 3 Hatchback 2022: WhatsApp Image 2026-03-12 at 21.27.06.jpeg
+    - Luis Vargas: WhatsApp Image 2026-03-12 at 21.56.21.jpeg
+    - Diego Argaez: WhatsApp Image 2026-03-12 at 21.56.21 (1).jpeg
+
+    Cuando lo suba a su hosting, puede renombrar esos archivos a nombres más cortos si quiere.
+  -->
+
+  <header class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <img src="WhatsApp Image 2026-03-12 at 21.17.29 (1).jpeg" alt="Hyundai Seminuevos" />
+        <div>
+          <h2>Hyundai Mérida Seminuevos</h2>
+          <span>Seminuevos certificados y multimarca</span>
+        </div>
+      </div>
+
+      <nav class="menu">
+        <a href="#catalogo">Unidades</a>
+        <a href="#compramos">Compramos tu auto</a>
+        <a href="#asesores">Asesores</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Hyundai Promise · Seminuevos Certificados</span>
+          <h1>Tu próximo seminuevo multimarca está en Hyundai Mérida</h1>
+          <p>
+            Compramos y vendemos todas las marcas. Calidad certificada con respaldo Farrera, unidades seleccionadas y atención profesional para que compre con confianza.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalogo" class="btn btn-primary">Ver catálogo</a>
+            <a href="#asesores" class="btn btn-outline">Hablar con un asesor</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <h3>Promesa de valor</h3>
+          <p>Seminuevos listos para mostrarse bien, venderse bien y generar confianza desde el primer vistazo.</p>
+          <ul>
+            <li>Tasa desde el 9.49% con 50% de enganche</li>
+            <li>Garantía mínima de 1 año en todas las unidades</li>
+            <li>Recibimos su auto de cualquier marca a cuenta</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="promo">
+    <div class="container">
+      <div class="promo-box">
+        <div class="promo-badge">Promoción destacada</div>
+        <h2>¡Tasa desde el 9.49% con 50% de enganche!</h2>
+        <p>La más baja del mercado. Garantía mínima de 1 año en todas las unidades.</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="catalogo">
+    <div class="container">
+      <div class="section-head">
+        <h2>Catálogo de unidades</h2>
+        <p>Explore nuestra selección actual de seminuevos con fotos reales, equipamiento destacado y atención directa por WhatsApp.</p>
+      </div>
+
+      <div class="catalog-grid">
+        <article class="car-card">
+          <div class="car-image">
+            <img src="WhatsApp Image 2026-03-12 at 21.27.07.jpeg" alt="Hyundai Palisade 2023 Limited Tech" />
+          </div>
+          <div class="car-body">
+            <h3>Hyundai Palisade 2023 Limited Tech</h3>
+            <div class="specs">
+              <div class="spec">Motor 3.8L</div>
+              <div class="spec">Transmisión automática</div>
+              <div class="spec">Asientos de piel</div>
+              <div class="spec">5 puertas</div>
+            </div>
+            <div class="price">$700,000</div>
+            <div class="small-note">Precio publicado sujeto a disponibilidad.</div>
+            <a href="#asesores" class="card-btn">Solicitar información</a>
+          </div>
+        </article>
+
+        <article class="car-card">
+          <div class="car-image">
+            <img src="WhatsApp Image 2026-03-12 at 21.27.06 (2).jpeg" alt="Mazda 3 Sedán 2024 i Sport" />
+          </div>
+          <div class="car-body">
+            <h3>Mazda 3 Sedán 2024 i Sport</h3>
+            <div class="specs">
+              <div class="spec">Motor 2.5L</div>
+              <div class="spec">Transmisión estándar</div>
+              <div class="spec">Asientos de tela</div>
+              <div class="spec">4 puertas</div>
+            </div>
+            <div class="price">$340,000</div>
+            <div class="small-note">Precio publicado sujeto a disponibilidad.</div>
+            <a href="#asesores" class="card-btn">Solicitar información</a>
+          </div>
+        </article>
+
+        <article class="car-card">
+          <div class="car-image">
+            <img src="WhatsApp Image 2026-03-12 at 21.27.06.jpeg" alt="Mazda 3 Hatchback 2022 Signature" />
+          </div>
+          <div class="car-body">
+            <h3>Mazda 3 Hatchback 2022 Signature</h3>
+            <div class="specs">
+              <div class="spec">Motor 2.5L</div>
+              <div class="spec">Transmisión automática</div>
+              <div class="spec">Interior premium</div>
+              <div class="spec">5 puertas</div>
+            </div>
+            <div class="price">$360,000</div>
+            <div class="small-note">Precio publicado sujeto a disponibilidad.</div>
+            <a href="#asesores" class="card-btn">Solicitar información</a>
+          </div>
+        </article>
+
+        <article class="car-card">
+          <div class="car-image">
+            <img src="WhatsApp Image 2026-03-12 at 21.27.06 (3).jpeg" alt="Suzuki Swift 2024 GLX TA" />
+          </div>
+          <div class="car-body">
+            <h3>Suzuki Swift 2024 GLX TA</h3>
+            <div class="specs">
+              <div class="spec">Motor 1.2L</div>
+              <div class="spec">Transmisión automática</div>
+              <div class="spec">Asientos de tela</div>
+              <div class="spec">4 puertas</div>
+            </div>
+            <div class="price">$315,000</div>
+            <div class="small-note">Precio publicado sujeto a disponibilidad.</div>
+            <a href="#asesores" class="card-btn">Solicitar información</a>
+          </div>
+        </article>
+
+        <article class="car-card">
+          <div class="car-image">
+            <img src="WhatsApp Image 2026-03-12 at 21.27.06 (4).jpeg" alt="Hyundai Creta Grand 2024 Limited" />
+          </div>
+          <div class="car-body">
+            <h3>Hyundai Creta Grand 2024 Limited</h3>
+            <div class="specs">
+              <div class="spec">Motor 2.0L</div>
+              <div class="spec">Transmisión automática</div>
+              <div class="spec">Asientos de piel</div>
+              <div class="spec">5 puertas</div>
+            </div>
+            <div class="price">$430,000</div>
+            <div class="small-note">Precio publicado sujeto a disponibilidad.</div>
+            <a href="#asesores" class="card-btn">Solicitar información</a>
+          </div>
+        </article>
+
+        <article class="car-card">
+          <div class="car-image">
+            <img src="WhatsApp Image 2026-03-12 at 21.27.06 (1).jpeg" alt="Mazda CX5 2020 Signature" />
+          </div>
+          <div class="car-body">
+            <h3>Mazda CX5 2020 Signature</h3>
+            <div class="specs">
+              <div class="spec">Motor 2.5L</div>
+              <div class="spec">Transmisión automática</div>
+              <div class="spec">Asientos de piel</div>
+              <div class="spec">5 puertas</div>
+            </div>
+            <div class="price">$390,000</div>
+            <div class="small-note">Precio publicado sujeto a disponibilidad.</div>
+            <a href="#asesores" class="card-btn">Solicitar información</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="compramos" class="bg-soft">
+    <div class="container">
+      <div class="trade-wrap">
+        <div>
+          <h3>Compramos tu auto</h3>
+          <p>
+            ¿Quiere cambiar su vehículo? Recibimos su auto de cualquier marca y también podemos tomarlo a cuenta para facilitar la compra de su próximo seminuevo.
+          </p>
+          <p>
+            Le ayudamos con valuación profesional, seguimiento ágil y opciones reales para cerrar más rápido y con mayor confianza.
+          </p>
+          <a href="#asesores" class="btn btn-primary">Cotizar mi auto</a>
+        </div>
+
+        <div class="trade-photo">
+          <img src="WhatsApp Image 2026-03-12 at 21.17.29.jpeg" alt="Sucursal Hyundai Mérida Seminuevos" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="asesores">
+    <div class="container">
+      <div class="section-head">
+        <h2>Nuestros asesores</h2>
+        <p>Atención directa para cotizaciones, financiamiento y toma de unidades a cuenta.</p>
+      </div>
+
+      <div class="advisor-grid">
+        <article class="advisor-card">
+          <div class="advisor-photo">
+            <img src="WhatsApp Image 2026-03-12 at 21.56.21.jpeg" alt="Luis Vargas" />
+          </div>
+          <h3>Luis Vargas</h3>
+          <div class="advisor-role">Especialista de producto</div>
+          <div class="advisor-contact">luis.vargas@hyundaimerida.mx</div>
+          <div class="advisor-contact">999 560 8004</div>
+          <a class="wa-btn" href="https://wa.me/529995608004" target="_blank">WhatsApp Luis</a>
+        </article>
+
+        <article class="advisor-card">
+          <div class="advisor-photo">
+            <img src="WhatsApp Image 2026-03-12 at 21.56.21 (1).jpeg" alt="Diego Argaez" />
+          </div>
+          <h3>Diego Argaez</h3>
+          <div class="advisor-role">Especialista de producto</div>
+          <div class="advisor-contact">diego.argaez@hyundaimerida.mx</div>
+          <div class="advisor-contact">999 426 6317</div>
+          <a class="wa-btn" href="https://wa.me/529994266317" target="_blank">WhatsApp Diego</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contacto">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="WhatsApp Image 2026-03-12 at 21.17.29 (1).jpeg" alt="Hyundai Seminuevos" />
+          <div>
+            <h4>Hyundai Mérida Seminuevos</h4>
+            <p>Seminuevos certificados y multimarca</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h4>Ubicación</h4>
+        <p>Carretera Mérida - Progreso</p>
+      </div>
+
+      <div>
+        <h4>Horarios</h4>
+        <p>Lun - Vie: 8:00 am - 7:00 pm</p>
+        <p>Sáb: 9:00 am - 4:00 pm</p>
+        <p>Dom: 10:00 am - 5:00 pm</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
